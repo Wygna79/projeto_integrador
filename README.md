@@ -1,4 +1,4 @@
-# Mercearia+ — Sistema de Gestão Inteligente para Pequenas Mercearias
+# Caderneta Digital — Sistema de Gestão Inteligente para Pequenas Mercearias
 
 Sistema web para controlar **fiado, clientes, produtos, estoque, validade, lista de compras, vendas e financeiro** de uma pequena mercearia.
 
@@ -9,7 +9,7 @@ Sistema web para controlar **fiado, clientes, produtos, estoque, validade, lista
 | Frontend | React (JSX) + Vite, Recharts (gráficos), Lucide React (ícones), CSS próprio com Poppins |
 
 ```
-mercearia-mais/
+Caderneta Digital/
 ├── database/              ← scripts SQL (abrir no DBeaver)
 │   ├── 01_schema.sql         cria as 15 tabelas
 │   ├── 02_views.sql          consultas prontas (dívidas, estoque baixo, validade, resumo mensal)
