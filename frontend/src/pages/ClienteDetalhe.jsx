@@ -33,7 +33,7 @@ export default function ClienteDetalhe() {
 
   return (
     <>
-      <button className="btn btn-sm mb" onClick={() => nav('/clientes')}><ArrowLeft size={16} /> Clientes</button>
+      <button className="voltar" onClick={() => nav('/clientes')}><ArrowLeft size={15} /> Clientes</button>
       <Cabecalho titulo={c.nome}>
         <button className="btn" onClick={() => setModal('editar')}><Pencil size={16} /> Editar</button>
         {podeGerenciar && <button className="btn btn-perigo" onClick={desativar}><Trash2 size={16} /> Desativar</button>}

@@ -52,7 +52,7 @@ export function useCarregar(funcao, deps = []) {
 export function Carregando({ tela = false }) {
   return (
     <div className={tela ? 'carregando tela' : 'carregando'}>
-      <Loader2 className="girar" size={28} />
+      <Loader2 className="girar" size={20} />
       <span>Carregando…</span>
     </div>
   )
@@ -71,7 +71,7 @@ export function Erro({ mensagem, onTentar }) {
 export function Vazio({ texto = 'Nada por aqui ainda.', children }) {
   return (
     <div className="vazio">
-      <Inbox size={36} />
+      <Inbox />
       <p>{texto}</p>
       {children}
     </div>
@@ -104,15 +104,12 @@ export function Card({ titulo, acao, children, className = '' }) {
   )
 }
 
-export function Indicador({ icone: Icone, rotulo, valor, detalhe, cor = 'laranja', onClick }) {
+export function Indicador({ icone: Icone, rotulo, valor, detalhe, cor = '', onClick }) {
   return (
-    <div className={`indicador cor-${cor} ${onClick ? 'clicavel' : ''}`} onClick={onClick}>
-      <div className="indicador-icone">{Icone && <Icone size={22} />}</div>
-      <div>
-        <span className="indicador-rotulo">{rotulo}</span>
-        <strong className="indicador-valor">{valor}</strong>
-        {detalhe && <span className="indicador-detalhe">{detalhe}</span>}
-      </div>
+    <div className={`indicador ${cor ? 'cor-' + cor : ''} ${onClick ? 'clicavel' : ''}`} onClick={onClick}>
+      <span className="indicador-rotulo">{Icone && <Icone />}{rotulo}</span>
+      <strong className="indicador-valor">{valor}</strong>
+      {detalhe && <span className="indicador-detalhe">{detalhe}</span>}
     </div>
   )
 }

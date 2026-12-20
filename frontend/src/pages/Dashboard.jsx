@@ -22,37 +22,36 @@ export default function Dashboard() {
 
   return (
     <>
-      <Cabecalho titulo={`Olá, ${usuario.nome.split(' ')[0]}!`} subtitulo={`Resumo da mercearia em ${dataBR(d.hoje)}`} />
+      <Cabecalho titulo={`Olá, ${usuario.nome.split(' ')[0]}`} subtitulo={`Resumo de hoje, ${dataBR(d.hoje)}`} />
 
       <div className="atalhos">
-        <button className="atalho" onClick={() => nav('/vendas')}><ShoppingCart size={20} /> Nova venda</button>
-        <button className="atalho claro" onClick={() => nav('/fiado?novo=1')}><HandCoins size={20} /> Registrar fiado</button>
-        <button className="atalho claro" onClick={() => nav('/produtos?novo=1')}><PackagePlus size={20} /> Cadastrar produto</button>
-        <button className="atalho claro" onClick={() => nav('/clientes?novo=1')}><UserPlus size={20} /> Novo cliente</button>
-        <button className="atalho claro" onClick={() => nav('/lista-compras')}><ClipboardList size={20} /> Lista de compras</button>
-        {podeGerenciar && <button className="atalho claro" onClick={() => nav('/financeiro?despesa=1')}><Receipt size={20} /> Registrar despesa</button>}
+        <button className="atalho" onClick={() => nav('/vendas')}><ShoppingCart /> Nova venda</button>
+        <button className="atalho claro" onClick={() => nav('/fiado?novo=1')}><HandCoins /> Fiado</button>
+        <button className="atalho claro" onClick={() => nav('/produtos?novo=1')}><PackagePlus /> Produto</button>
+        <button className="atalho claro" onClick={() => nav('/clientes?novo=1')}><UserPlus /> Cliente</button>
+        <button className="atalho claro" onClick={() => nav('/lista-compras')}><ClipboardList /> Lista de compras</button>
+        {podeGerenciar && <button className="atalho claro" onClick={() => nav('/financeiro?despesa=1')}><Receipt /> Despesa</button>}
       </div>
 
       <div className="grade-indicadores">
-        <Indicador icone={ShoppingCart} rotulo="Vendas de hoje" valor={brl(d.vendas_hoje.total)}
-          detalhe={`${d.vendas_hoje.quantidade} venda(s)`} cor="verde" onClick={() => nav('/vendas')} />
+        <Indicador icone={ShoppingCart} rotulo="Vendas hoje" valor={brl(d.vendas_hoje.total)}
+          detalhe={`${d.vendas_hoje.quantidade} venda(s)`} onClick={() => nav('/vendas')} />
         <Indicador icone={HandCoins} rotulo="Fiado a receber" valor={brl(d.fiado.total_a_receber)}
-          detalhe={`${d.fiado.dividas_pendentes} dívida(s) · ${d.fiado.clientes_devendo} cliente(s)`} onClick={() => nav('/fiado')} />
-        <Indicador icone={AlertTriangle} rotulo="Fiado vencido" valor={brl(d.fiado.valor_vencido)}
-          detalhe={`${d.fiado.dividas_vencidas} dívida(s) em atraso`} cor="vermelho" onClick={() => nav('/fiado?situacao=vencidas')} />
-        <Indicador icone={PackagePlus} rotulo="Estoque baixo" valor={`${d.estoque.produtos_estoque_baixo} produto(s)`}
-          detalhe={`${d.estoque.itens_para_comprar} item(ns) na lista de compras`} cor="amarelo" onClick={() => nav('/estoque')} />
-        <Indicador icone={CalendarClock} rotulo="Perto do vencimento" valor={`${d.estoque.lotes_vencendo} lote(s)`}
-          detalhe="Vencidos ou vencendo em breve" cor="azul" onClick={() => nav('/estoque?aba=validade')} />
+          detalhe={d.fiado.dividas_vencidas ? `${brl(d.fiado.valor_vencido)} em atraso` : `${d.fiado.clientes_devendo} cliente(s)`}
+          onClick={() => nav(d.fiado.dividas_vencidas ? '/fiado?situacao=vencidas' : '/fiado')} />
+        <Indicador icone={AlertTriangle} rotulo="Estoque baixo" valor={d.estoque.produtos_estoque_baixo}
+          detalhe="produto(s) abaixo do mínimo" onClick={() => nav('/estoque?aba=baixo')} />
+        <Indicador icone={CalendarClock} rotulo="Validade próxima" valor={d.estoque.lotes_vencendo}
+          detalhe="lote(s) vencendo" onClick={() => nav('/estoque?aba=validade')} />
       </div>
 
       {fin && (
         <div className="grade-indicadores">
-          <Indicador icone={TrendingUp} rotulo="Faturamento do mês" valor={brl(fin.faturamento)} detalhe={`${fin.quantidade_vendas} vendas · ticket médio ${brl(fin.ticket_medio)}`} />
-          <Indicador icone={Wallet} rotulo="Recebido no mês" valor={brl(fin.total_recebido)} detalhe="À vista + fiado pago + outras receitas" cor="verde" />
-          <Indicador icone={Receipt} rotulo="Despesas do mês" valor={brl(fin.despesas)} cor="vermelho" />
-          <Indicador icone={TrendingUp} rotulo="Lucro líquido do mês" valor={brl(fin.lucro_liquido)}
-            detalhe={`Lucro bruto ${brl(fin.lucro_bruto)}`} cor={fin.lucro_liquido >= 0 ? 'verde' : 'vermelho'} />
+          <Indicador icone={TrendingUp} rotulo="Faturamento do mês" valor={brl(fin.faturamento)} detalhe={`${fin.quantidade_vendas} vendas · ticket ${brl(fin.ticket_medio)}`} />
+          <Indicador icone={Wallet} rotulo="Recebido no mês" valor={brl(fin.total_recebido)} detalhe="dinheiro que entrou" />
+          <Indicador icone={Receipt} rotulo="Despesas do mês" valor={brl(fin.despesas)} />
+          <Indicador icone={TrendingUp} rotulo="Lucro líquido" valor={brl(fin.lucro_liquido)}
+            detalhe={`bruto ${brl(fin.lucro_bruto)}`} cor={fin.lucro_liquido >= 0 ? 'verde' : 'vermelho'} />
         </div>
       )}
 
@@ -60,15 +59,16 @@ export default function Dashboard() {
         <Card titulo="Últimos 14 dias" className="mb">
           <div className="grafico">
             <ResponsiveContainer>
-              <BarChart data={grafico}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eee" />
-                <XAxis dataKey="dia" tick={{ fontSize: 12 }} />
-                <YAxis tick={{ fontSize: 12 }} width={60} tickFormatter={(v) => `R$${v}`} />
-                <Tooltip formatter={(v) => brl(v)} />
-                <Legend />
-                <Bar dataKey="vendas" name="Vendas" fill="#f97316" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="recebido" name="Recebido" fill="#16a34a" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="despesas" name="Despesas" fill="#dc2626" radius={[6, 6, 0, 0]} />
+              <BarChart data={grafico} barGap={3} barCategoryGap="28%">
+                <CartesianGrid vertical={false} stroke="#f0eeeb" />
+                <XAxis dataKey="dia" tick={{ fontSize: 11, fill: '#a8a29e' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: '#a8a29e' }} width={44} axisLine={false} tickLine={false} />
+                <Tooltip formatter={(v) => brl(v)} cursor={{ fill: '#f5f4f2' }}
+                  contentStyle={{ borderRadius: 10, border: '1px solid #eeece9', fontSize: 12, boxShadow: '0 8px 24px rgba(0,0,0,.06)' }} />
+                <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: '#78716c' }} />
+                <Bar dataKey="vendas" name="Vendas" fill="#f97316" radius={[4, 4, 0, 0]} maxBarSize={14} />
+                <Bar dataKey="recebido" name="Recebido" fill="#d6d3d1" radius={[4, 4, 0, 0]} maxBarSize={14} />
+                <Bar dataKey="despesas" name="Despesas" fill="#fca5a5" radius={[4, 4, 0, 0]} maxBarSize={14} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -76,8 +76,8 @@ export default function Dashboard() {
       )}
 
       <div className="grade grade-3">
-        <Card titulo="Quem mais está devendo" acao={<button className="btn btn-sm" onClick={() => nav('/fiado')}>Ver fiado</button>}>
-          {d.fiado.maiores_devedores.length === 0 ? <p className="suave">Ninguém devendo. 🎉</p> : (
+        <Card titulo="Quem mais está devendo" acao={<button className="voltar" style={{ margin: 0 }} onClick={() => nav('/fiado')}>Ver fiado →</button>}>
+          {d.fiado.maiores_devedores.length === 0 ? <p className="suave">Ninguém devendo. </p> : (
             <ul className="lista-simples">
               {d.fiado.maiores_devedores.map((m) => (
                 <li key={m.cliente_id} className="clicavel" onClick={() => nav(`/clientes/${m.cliente_id}`)} style={{ cursor: 'pointer' }}>
@@ -89,7 +89,7 @@ export default function Dashboard() {
           )}
         </Card>
 
-        <Card titulo="Estoque baixo" acao={<button className="btn btn-sm" onClick={() => nav('/lista-compras')}>Repor</button>}>
+        <Card titulo="Estoque baixo" acao={<button className="voltar" style={{ margin: 0 }} onClick={() => nav('/lista-compras')}>Repor →</button>}>
           {d.estoque.lista_estoque_baixo.length === 0 ? <p className="suave">Estoque em dia.</p> : (
             <ul className="lista-simples">
               {d.estoque.lista_estoque_baixo.map((p) => (
@@ -102,7 +102,7 @@ export default function Dashboard() {
           )}
         </Card>
 
-        <Card titulo="Validade próxima" acao={<button className="btn btn-sm" onClick={() => nav('/estoque?aba=validade')}>Ver todos</button>}>
+        <Card titulo="Validade próxima" acao={<button className="voltar" style={{ margin: 0 }} onClick={() => nav('/estoque?aba=validade')}>Ver todos →</button>}>
           {d.estoque.lista_vencendo.length === 0 ? <p className="suave">Nenhum produto perto de vencer.</p> : (
             <ul className="lista-simples">
               {d.estoque.lista_vencendo.map((l) => (

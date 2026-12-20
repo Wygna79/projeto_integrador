@@ -33,10 +33,7 @@ export default function Layout() {
       <aside className={`lateral ${menuAberto ? 'aberta' : ''}`}>
         <div className="marca">
           <div className="marca-logo">M+</div>
-          <div>
-            <strong>Mercearia<span>+</span></strong>
-            <small>Gestão inteligente</small>
-          </div>
+          <strong>Mercearia<span>+</span></strong>
           <button className="btn-icone so-celular" onClick={() => setMenuAberto(false)} aria-label="Fechar menu">
             <X size={20} />
           </button>
@@ -44,7 +41,7 @@ export default function Layout() {
         <nav>
           {itens.map(({ para, rotulo, icone: Icone }) => (
             <NavLink key={para} to={para} end={para === '/'} className="nav-item">
-              <Icone size={19} /> {rotulo}
+              <Icone /> {rotulo}
             </NavLink>
           ))}
         </nav>
@@ -56,7 +53,7 @@ export default function Layout() {
               <small>{PERFIS[usuario.perfil]}</small>
             </div>
           </div>
-          <button className="nav-item sair" onClick={sair}><LogOut size={18} /> Sair</button>
+          <button className="nav-item sair" onClick={sair}><LogOut /> Sair</button>
         </div>
       </aside>
       {menuAberto && <div className="lateral-fundo" onClick={() => setMenuAberto(false)} />}

@@ -27,23 +27,12 @@ export default function Login() {
 
   return (
     <div className="login-pagina">
-      <div className="login-lado">
-        <div className="marca-logo">M+</div>
-        <h1>Mercearia+</h1>
-        <p>O caderno da mercearia, agora organizado: fiado, estoque, vendas e financeiro num lugar só.</p>
-        <ul>
-          <li>Saiba quem está devendo e há quanto tempo</li>
-          <li>Receba alertas de estoque baixo e de validade</li>
-          <li>Acompanhe vendas, despesas e lucro</li>
-        </ul>
-      </div>
-
       <div className="login-form-area">
         <form className="login-caixa form" onSubmit={enviar}>
           <div>
-            <h2>{modo === 'entrar' ? 'Bem-vindo(a) de volta' : 'Cadastrar mercearia'}</h2>
+            <h2>{modo === 'entrar' ? 'Entrar no Mercearia+' : 'Cadastrar mercearia'}</h2>
             <p className="subtitulo">
-              {modo === 'entrar' ? 'Entre com seu e-mail e senha.' : 'Crie a conta da sua mercearia e o seu acesso de administrador.'}
+              {modo === 'entrar' ? 'Gestão simples para a sua mercearia.' : 'Crie a conta da sua mercearia e o seu acesso de administrador.'}
             </p>
           </div>
           {erro && <div className="erro-box">{erro}</div>}
@@ -75,7 +64,7 @@ export default function Login() {
 
           {modo === 'entrar' && (
             <div className="login-dica">
-              <strong>Dados de exemplo:</strong> admin@mercearia.com / admin123
+              Exemplo: admin@mercearia.com · admin123
             </div>
           )}
         </form>

@@ -7,7 +7,7 @@ import { api } from '../api'
 import { Abas, Cabecalho, Campo, Card, Carregando, Selo, Vazio, useCarregar } from '../components/ui'
 import { brl, dataBR, exportarCSV, FORMAS_PAGAMENTO, hojeISO, inicioDoMes, num } from '../utils'
 
-const CORES = ['#f97316', '#16a34a', '#2563eb', '#dc2626', '#a855f7', '#0891b2', '#ca8a04']
+const CORES = ['#f97316', '#fdba74', '#a8a29e', '#d6d3d1', '#78716c', '#fed7aa', '#57534e']
 
 function Exportar({ nome, linhas, colunas }) {
   return <button className="btn btn-sm" disabled={!linhas?.length} onClick={() => exportarCSV(nome, linhas, colunas)}><Download size={15} /> CSV</button>
@@ -58,11 +58,11 @@ function RelVendas({ inicio, fim }) {
         { titulo: 'Data', valor: (x) => dataBR(x.data) }, { titulo: 'Vendas', campo: 'vendas' }, { titulo: 'Recebido', campo: 'recebido' }, { titulo: 'Despesas', campo: 'despesas' }]} />}>
         <div className="grafico"><ResponsiveContainer>
           <LineChart data={porDia}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eee" />
-            <XAxis dataKey="dia" tick={{ fontSize: 12 }} /><YAxis tick={{ fontSize: 12 }} width={60} />
-            <Tooltip formatter={(v) => brl(v)} /><Legend />
-            <Line type="monotone" dataKey="vendas" name="Vendas" stroke="#f97316" strokeWidth={2.5} dot={false} />
-            <Line type="monotone" dataKey="recebido" name="Recebido" stroke="#16a34a" strokeWidth={2} dot={false} />
+            <CartesianGrid vertical={false} stroke="#f0eeeb" />
+            <XAxis dataKey="dia" tick={{ fontSize: 11, fill: '#a8a29e' }} axisLine={false} tickLine={false} /><YAxis tick={{ fontSize: 11, fill: '#a8a29e' }} axisLine={false} tickLine={false} width={60} />
+            <Tooltip formatter={(v) => brl(v)} /><Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />
+            <Line type="linear" dataKey="vendas" name="Vendas" stroke="#f97316" strokeWidth={2.5} dot={false} />
+            <Line type="linear" dataKey="recebido" name="Recebido" stroke="#a8a29e" strokeWidth={2} dot={false} />
           </LineChart>
         </ResponsiveContainer></div>
       </Card>
@@ -70,9 +70,9 @@ function RelVendas({ inicio, fim }) {
         <Card titulo="Por forma de pagamento">
           {formas.length === 0 ? <Vazio /> : (
             <div className="grafico"><ResponsiveContainer>
-              <PieChart><Pie data={formas} dataKey="total" nameKey="nome" innerRadius={60} outerRadius={100} paddingAngle={2}>
+              <PieChart><Pie data={formas} dataKey="total" nameKey="nome" innerRadius={70} outerRadius={100} paddingAngle={2} stroke="none">
                 {formas.map((_, i) => <Cell key={i} fill={CORES[i % CORES.length]} />)}</Pie>
-                <Tooltip formatter={(v) => brl(v)} /><Legend /></PieChart>
+                <Tooltip formatter={(v) => brl(v)} /><Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} /></PieChart>
             </ResponsiveContainer></div>
           )}
         </Card>
@@ -114,9 +114,9 @@ function RelProdutos({ inicio, fim }) {
         <Card titulo="Top 10 em quantidade" className="mb">
           <div className="grafico"><ResponsiveContainer>
             <BarChart data={mais.dados.slice(0, 10)} layout="vertical" margin={{ left: 30 }}>
-              <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#eee" />
-              <XAxis type="number" tick={{ fontSize: 12 }} /><YAxis type="category" dataKey="produto" width={140} tick={{ fontSize: 12 }} />
-              <Tooltip /><Bar dataKey="quantidade_vendida" name="Vendidos" fill="#f97316" radius={[0, 6, 6, 0]} />
+              <CartesianGrid horizontal={false} stroke="#f0eeeb" />
+              <XAxis type="number" tick={{ fontSize: 11, fill: '#a8a29e' }} axisLine={false} tickLine={false} /><YAxis type="category" dataKey="produto" width={140} tick={{ fontSize: 11, fill: '#a8a29e' }} axisLine={false} tickLine={false} />
+              <Tooltip /><Bar dataKey="quantidade_vendida" name="Vendidos" fill="#f97316" radius={[0, 4, 4, 0]} maxBarSize={18} />
             </BarChart>
           </ResponsiveContainer></div>
         </Card>
@@ -216,12 +216,12 @@ function RelResultado({ inicio, fim }) {
         { titulo: 'Despesas', campo: 'despesas' }, { titulo: 'Lucro líquido', campo: 'lucro_liquido' }, { titulo: 'Recebido', campo: 'recebido' }]} />}>
         <div className="grafico"><ResponsiveContainer>
           <BarChart data={meses.dados}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eee" />
-            <XAxis dataKey="mes" tick={{ fontSize: 12 }} /><YAxis tick={{ fontSize: 12 }} width={60} />
-            <Tooltip formatter={(v) => brl(v)} /><Legend />
-            <Bar dataKey="faturamento" name="Faturamento" fill="#f97316" radius={[6, 6, 0, 0]} />
-            <Bar dataKey="despesas" name="Despesas" fill="#dc2626" radius={[6, 6, 0, 0]} />
-            <Bar dataKey="lucro_liquido" name="Lucro líquido" fill="#16a34a" radius={[6, 6, 0, 0]} />
+            <CartesianGrid vertical={false} stroke="#f0eeeb" />
+            <XAxis dataKey="mes" tick={{ fontSize: 11, fill: '#a8a29e' }} axisLine={false} tickLine={false} /><YAxis tick={{ fontSize: 11, fill: '#a8a29e' }} axisLine={false} tickLine={false} width={60} />
+            <Tooltip formatter={(v) => brl(v)} /><Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />
+            <Bar dataKey="faturamento" name="Faturamento" fill="#f97316" radius={[4, 4, 0, 0]} maxBarSize={22} />
+            <Bar dataKey="despesas" name="Despesas" fill="#fca5a5" radius={[4, 4, 0, 0]} maxBarSize={22} />
+            <Bar dataKey="lucro_liquido" name="Lucro líquido" fill="#a8a29e" radius={[4, 4, 0, 0]} maxBarSize={22} />
           </BarChart>
         </ResponsiveContainer></div>
         <div className="tabela-wrap"><table>
